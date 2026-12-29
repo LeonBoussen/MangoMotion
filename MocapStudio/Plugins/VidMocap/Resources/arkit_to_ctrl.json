@@ -1,0 +1,194 @@
+{
+ "eyeBlinkLeft": {
+  "CTRL_expressions_eyeBlinkL": 1.0
+ },
+ "eyeLookDownLeft": {
+  "CTRL_expressions_eyeLookDownL": 1.0
+ },
+ "eyeLookInLeft": {
+  "CTRL_expressions_eyeLookRightL": 1.0
+ },
+ "eyeLookOutLeft": {
+  "CTRL_expressions_eyeLookLeftL": 1.0
+ },
+ "eyeLookUpLeft": {
+  "CTRL_expressions_eyeLookUpL": 1.0
+ },
+ "eyeSquintLeft": {
+  "CTRL_expressions_eyeSquintInnerL": 1.0
+ },
+ "eyeWideLeft": {
+  "CTRL_expressions_eyeWidenL": 1.0
+ },
+ "eyeBlinkRight": {
+  "CTRL_expressions_eyeBlinkR": 1.0
+ },
+ "eyeLookDownRight": {
+  "CTRL_expressions_eyeLookDownR": 1.0
+ },
+ "eyeLookInRight": {
+  "CTRL_expressions_eyeLookLeftR": 1.0
+ },
+ "eyeLookOutRight": {
+  "CTRL_expressions_eyeLookRightR": 1.0
+ },
+ "eyeLookUpRight": {
+  "CTRL_expressions_eyeLookUpR": 1.0
+ },
+ "eyeSquintRight": {
+  "CTRL_expressions_eyeSquintInnerR": 1.0
+ },
+ "eyeWideRight": {
+  "CTRL_expressions_eyeWidenR": 1.0
+ },
+ "jawForward": {
+  "CTRL_expressions_jawFwd": 1.0
+ },
+ "jawLeft": {
+  "CTRL_expressions_jawLeft": 1.0
+ },
+ "jawRight": {
+  "CTRL_expressions_jawRight": 1.0
+ },
+ "jawOpen": {
+  "CTRL_expressions_jawOpen": 1.0
+ },
+ "mouthFunnel": {
+  "CTRL_expressions_mouthFunnelUL": 1.0,
+  "CTRL_expressions_mouthFunnelUR": 1.0,
+  "CTRL_expressions_mouthFunnelDL": 1.0,
+  "CTRL_expressions_mouthFunnelDR": 1.0
+ },
+ "mouthPucker": {
+  "CTRL_expressions_mouthLipsPurseUL": 1.0,
+  "CTRL_expressions_mouthLipsPurseUR": 1.0,
+  "CTRL_expressions_mouthLipsPurseDL": 1.0,
+  "CTRL_expressions_mouthLipsPurseDR": 1.0,
+  "CTRL_expressions_mouthLipsTowardsUL": 0.412,
+  "CTRL_expressions_mouthLipsTowardsUR": 0.412,
+  "CTRL_expressions_mouthLipsTowardsDL": 0.412,
+  "CTRL_expressions_mouthLipsTowardsDR": 0.412,
+  "CTRL_expressions_mouthFunnelUL": 0.752,
+  "CTRL_expressions_mouthFunnelUR": 0.752,
+  "CTRL_expressions_mouthFunnelDL": 0.752,
+  "CTRL_expressions_mouthFunnelDR": 0.752
+ },
+ "mouthLeft": {
+  "CTRL_expressions_mouthLeft": 1.0
+ },
+ "mouthRight": {
+  "CTRL_expressions_mouthRight": 1.0
+ },
+ "mouthSmileLeft": {
+  "CTRL_expressions_mouthCornerPullL": 1.0
+ },
+ "mouthSmileRight": {
+  "CTRL_expressions_mouthCornerPullR": 1.0
+ },
+ "mouthFrownLeft": {
+  "CTRL_expressions_mouthCornerDepressL": 1.0
+ },
+ "mouthFrownRight": {
+  "CTRL_expressions_mouthCornerDepressR": 1.0
+ },
+ "mouthDimpleLeft": {
+  "CTRL_expressions_mouthDimpleL": 1.0
+ },
+ "mouthDimpleRight": {
+  "CTRL_expressions_mouthDimpleR": 1.0
+ },
+ "mouthStretchLeft": {
+  "CTRL_expressions_mouthStretchL": 1.0
+ },
+ "mouthStretchRight": {
+  "CTRL_expressions_mouthStretchR": 1.0
+ },
+ "mouthRollLower": {
+  "CTRL_expressions_mouthUpperLipRollInL": 0.499,
+  "CTRL_expressions_mouthUpperLipRollInR": 0.499,
+  "CTRL_expressions_mouthLowerLipRollInL": 1.0,
+  "CTRL_expressions_mouthLowerLipRollInR": 1.0
+ },
+ "mouthRollUpper": {
+  "CTRL_expressions_mouthUpperLipRollInL": 1.0,
+  "CTRL_expressions_mouthUpperLipRollInR": 1.0
+ },
+ "mouthShrugLower": {
+  "CTRL_expressions_jawChinRaiseDL": 1.0,
+  "CTRL_expressions_jawChinRaiseDR": 1.0
+ },
+ "mouthShrugUpper": {
+  "CTRL_expressions_jawChinRaiseUL": 1.0,
+  "CTRL_expressions_jawChinRaiseUR": 1.0
+ },
+ "mouthPressLeft": {
+  "CTRL_expressions_mouthPressUL": 1.0,
+  "CTRL_expressions_mouthPressDL": 1.0
+ },
+ "mouthPressRight": {
+  "CTRL_expressions_mouthPressUR": 1.0,
+  "CTRL_expressions_mouthPressDR": 1.0
+ },
+ "mouthLowerDownLeft": {
+  "CTRL_expressions_mouthLowerLipDepressL": 1.0
+ },
+ "mouthLowerDownRight": {
+  "CTRL_expressions_mouthLowerLipDepressR": 1.0
+ },
+ "mouthUpperUpLeft": {
+  "CTRL_expressions_mouthUpperLipRaiseL": 1.0
+ },
+ "mouthUpperUpRight": {
+  "CTRL_expressions_mouthUpperLipRaiseR": 1.0
+ },
+ "browDownLeft": {
+  "CTRL_expressions_browDownL": 1.0
+ },
+ "browDownRight": {
+  "CTRL_expressions_browDownR": 1.0
+ },
+ "browInnerUp": {
+  "CTRL_expressions_browLateralL": 1.0,
+  "CTRL_expressions_browLateralR": 1.0,
+  "CTRL_expressions_browRaiseInL": 1.0,
+  "CTRL_expressions_browRaiseInR": 1.0
+ },
+ "browOuterUpLeft": {
+  "CTRL_expressions_browRaiseInL": 1.0,
+  "CTRL_expressions_browRaiseOuterL": 1.0
+ },
+ "browOuterUpRight": {
+  "CTRL_expressions_browRaiseInR": 1.0,
+  "CTRL_expressions_browRaiseOuterR": 1.0
+ },
+ "cheekPuff": {
+  "CTRL_expressions_mouthCheekBlowL": 1.0,
+  "CTRL_expressions_mouthCheekBlowR": 1.0,
+  "CTRL_expressions_mouthLipsBlowL": 1.0,
+  "CTRL_expressions_mouthLipsBlowR": 1.0
+ },
+ "cheekSquintLeft": {
+  "CTRL_expressions_eyeCheekRaiseL": 1.0
+ },
+ "cheekSquintRight": {
+  "CTRL_expressions_eyeCheekRaiseR": 1.0
+ },
+ "noseSneerLeft": {
+  "CTRL_expressions_noseWrinkleL": 1.0
+ },
+ "noseSneerRight": {
+  "CTRL_expressions_noseWrinkleR": 1.0
+ },
+ "tongueOut": {
+  "CTRL_expressions_tongueDown": 0.826,
+  "CTRL_expressions_tongueOut": 0.769,
+  "CTRL_expressions_tongueRollDown": 0.247,
+  "CTRL_expressions_tongueWide": 0.628
+ },
+ "mouthClose": {
+  "CTRL_expressions_mouthLipsTogetherUL": 1.0,
+  "CTRL_expressions_mouthLipsTogetherUR": 1.0,
+  "CTRL_expressions_mouthLipsTogetherDL": 1.0,
+  "CTRL_expressions_mouthLipsTogetherDR": 1.0
+ }
+}

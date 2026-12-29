@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidMocap Studio</title>
+<link rel="stylesheet" href="/s/operator.css">
+</head>
+<body>
+<header>
+  <h1>VidMocap Studio</h1>
+  <p id="summary" role="status">Connecting</p>
+</header>
+<p id="lost" class="banner bad" hidden>The studio is not running any more. Start it again from Unreal or the command line.</p>
+<div class="page">
+  <main>
+    <section id="bar" aria-label="Recording">
+      <label class="field grow">Recording name<input id="name" maxlength="64" placeholder="MyScene" autocomplete="off"></label>
+      <label class="field">Performer height (cm)<input id="height" type="number" min="40" max="300" placeholder="178" inputmode="numeric"></label>
+      <button id="rec"><i></i><span>Record</span></button>
+    </section>
+    <p id="error" class="banner bad" role="alert" hidden></p>
+    <ul id="warnings" class="banner warn" hidden></ul>
+    <div id="upload" class="banner" hidden><span></span><progress max="1"></progress></div>
+    <div id="last" class="banner good" hidden><strong></strong><code></code><ul></ul></div>
+    <section id="tiles" aria-label="Cameras"></section>
+    <div id="empty">
+      <h2>No cameras yet</h2>
+      <p>Scan the code with a phone, or switch on a USB camera. Two to four cameras around the performer work best.</p>
+    </div>
+    <div id="big" hidden><b></b><span>Get ready</span></div>
+  </main>
+  <aside>
+    <section>
+      <h2>Add a phone</h2>
+      <img id="qr" alt="QR code that opens the camera page on a phone" width="196" height="196">
+      <ol>
+        <li>Connect the phone to the same Wi-Fi as this PC.</li>
+        <li>Scan the code with the camera app of the phone and open the link.</li>
+        <li>Tap past the warning (see below), then tap <b>Start camera</b>.</li>
+      </ol>
+      <details open>
+        <summary>The phone says the connection is not private</summary>
+        <p>This is expected: the phone talks straight to this PC, which has no official web certificate. Your video
+          does not go over the internet.</p>
+        <p><b>Android:</b> tap Advanced, then Proceed.<br><b>iPhone:</b> tap Show Details, then visit this website.</p>
+        <p>Only do this if the phone shows this address: <code id="addr"></code></p>
+      </details>
+      <details>
+        <summary>The page does not open at all</summary>
+        <p>Check that the phone uses the same Wi-Fi and not mobile data or a guest network. If Windows asked whether Python
+          may use the network, the answer must be Allow.</p>
+      </details>
+    </section>
+    <section>
+      <h2>USB cameras <button id="again" class="quiet">Look again</button></h2>
+      <ul id="usb"></ul>
+    </section>
+    <ul id="notices" hidden></ul>
+  </aside>
+</div>
+<script src="/s/operator.js"></script>
+</body>
+</html>

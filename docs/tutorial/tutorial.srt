@@ -1,0 +1,208 @@
+1
+00:00:00,400 --> 00:00:02,853
+Four cameras, filming one performance.
+
+2
+00:00:03,153 --> 00:00:07,889
+VidMocap turns them into one animation, inside Unreal Engine.
+
+3
+00:00:08,189 --> 00:00:11,154
+And those cameras can be the phones you already own.
+
+4
+00:00:12,366 --> 00:00:15,993
+This is VidMocap. Motion capture for small teams.
+
+5
+00:00:17,199 --> 00:00:18,971
+Why use more than one camera?
+
+6
+00:00:19,271 --> 00:00:22,471
+With one camera, the computer has to guess the depth.
+
+7
+00:00:22,771 --> 00:00:25,011
+With more angles, it can work it out.
+
+8
+00:00:25,310 --> 00:00:33,695
+In our test with a digital performer, going from one camera to three cut the average error from eleven centimeters to under three.
+
+9
+00:00:34,899 --> 00:00:37,567
+Set up two to six cameras around the performer.
+
+10
+00:00:37,866 --> 00:00:41,557
+With two, put both in front, about a quarter turn apart.
+
+11
+00:00:41,856 --> 00:00:44,759
+A third camera gives the biggest improvement.
+
+12
+00:00:45,058 --> 00:00:49,539
+Stand every camera on something firm, and keep the whole body in view.
+
+13
+00:00:50,766 --> 00:00:55,033
+On your PC, double-click start editor in the project folder.
+
+14
+00:00:55,333 --> 00:00:57,679
+In Unreal, click the Window menu.
+
+15
+00:00:57,979 --> 00:01:00,625
+The menu opens. Choose VidMocap.
+
+16
+00:01:00,925 --> 00:01:04,658
+And this is the panel. You work through it from top to bottom.
+
+17
+00:01:05,866 --> 00:01:07,210
+Give your scene a name.
+
+18
+00:01:07,510 --> 00:01:11,691
+Fill in the performer's height, so the animation gets the right size.
+
+19
+00:01:11,991 --> 00:01:13,677
+Then press Set up cameras.
+
+20
+00:01:14,900 --> 00:01:16,712
+A QR code appears.
+
+21
+00:01:17,013 --> 00:01:22,111
+Put your phones on the same Wi-Fi as the PC, and scan the code with each one.
+
+22
+00:01:22,412 --> 00:01:26,465
+If a phone can't connect, run allow phones, in the tools folder.
+
+23
+00:01:27,666 --> 00:01:33,511
+The first time, the phone shows this warning, because the page comes straight from your own PC.
+
+24
+00:01:33,811 --> 00:01:35,006
+Tap Advanced.
+
+25
+00:01:35,306 --> 00:01:37,034
+Then tap the Proceed link.
+
+26
+00:01:38,266 --> 00:01:40,762
+Choose Whole body, and tap Start camera.
+
+27
+00:01:41,062 --> 00:01:45,265
+Turn the phone sideways, and keep the head and feet inside the frame.
+
+28
+00:01:46,466 --> 00:01:48,365
+Every phone appears in the panel.
+
+29
+00:01:48,665 --> 00:01:52,590
+Webcams and USB cameras work too. Just tick them here.
+
+30
+00:01:52,890 --> 00:01:55,386
+When every camera says Ready, press Record.
+
+31
+00:01:56,599 --> 00:01:59,586
+The countdown gives you time to get in position.
+
+32
+00:01:59,886 --> 00:02:06,200
+Start by walking around for about ten seconds. That's how VidMocap finds out where the cameras are.
+
+33
+00:02:06,500 --> 00:02:08,143
+Then act out your scene.
+
+34
+00:02:08,443 --> 00:02:10,043
+When you're done, press Stop.
+
+35
+00:02:11,266 --> 00:02:13,698
+The phones send their footage to your PC.
+
+36
+00:02:13,998 --> 00:02:16,238
+When that is done, turn the cameras off.
+
+37
+00:02:16,538 --> 00:02:17,989
+Then press Process.
+
+38
+00:02:18,289 --> 00:02:23,515
+All angles are combined on your own computer. Nothing is uploaded to the internet.
+
+39
+00:02:23,815 --> 00:02:27,997
+At the end, you get a quality score, and a line about every camera.
+
+40
+00:02:29,199 --> 00:02:32,676
+Now for the cutscene. Select your character in the level.
+
+41
+00:02:32,976 --> 00:02:34,598
+Then press Build cutscene.
+
+42
+00:02:34,898 --> 00:02:39,484
+Unreal opens a new sequence, with the animation on your character.
+
+43
+00:02:40,699 --> 00:02:44,155
+Here is the performance, next to the finished animation.
+
+44
+00:02:45,366 --> 00:02:46,817
+Want the face as well?
+
+45
+00:02:47,117 --> 00:02:51,106
+Use one extra phone as a close-up, and choose Face only.
+
+46
+00:02:51,406 --> 00:02:55,587
+Or film the face later, and add it with Add, replace face layer.
+
+47
+00:02:55,887 --> 00:02:58,170
+The body animation stays as it is.
+
+48
+00:02:59,399 --> 00:03:02,023
+Working in Blender, or another program?
+
+49
+00:03:02,323 --> 00:03:06,163
+Export the body as FBX, or as BVH.
+
+50
+00:03:06,463 --> 00:03:09,236
+Then press Open folder to find your files.
+
+51
+00:03:10,466 --> 00:03:13,261
+That's it. Scan, record, process, and build.
+
+52
+00:03:13,561 --> 00:03:16,505
+Now grab your phones, and make your first scene.
+

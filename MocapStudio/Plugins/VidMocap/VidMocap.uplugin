@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "VidMocap",
+	"Description": "Turns video or a live webcam into body animation, and a close-up face video into a facial layer on top.",
+	"Category": "Animation",
+	"CanContainContent": true,
+	"Modules": [
+		{ "Name": "VidMocap", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "VidMocapEditor", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "LiveLink", "Enabled": true },
+		{ "Name": "LevelSequenceEditor", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true }
+	]
+}

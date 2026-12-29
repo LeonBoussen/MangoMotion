@@ -1,0 +1,50 @@
+# Installed by setup.bat
+.tools/
+toolchain/
+tracker/.venv/
+tracker/models/
+
+# Unreal: made on your PC
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+_ddc/
+*.sln
+*.slnx
+.vs/
+.idea/
+.vscode/
+
+# Unreal assets: Epic's characters and MetaHumans may not be shared here
+MocapStudio/Content/
+*.uasset
+*.umap
+docs/metahuman/*.json
+docs/metahuman/renders/
+
+# Your own settings, recordings and results
+MocapStudio/Config/User*.ini
+MocapStudio/Takes/
+MocapStudio/Exports/
+*.vmtake.json
+media/
+renders/
+
+# Models, secrets and scratch files
+*.task
+*.onnx
+*.pem
+*.key
+.env
+.env.*
+.claude/settings.local.json
+_scratch/
+_*.log
+_*.out
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# How the tutorial video was made; the video itself is in docs/tutorial
+/tutorial/
