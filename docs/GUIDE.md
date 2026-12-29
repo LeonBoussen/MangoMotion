@@ -172,7 +172,7 @@ cd tracker
 | Problem | Solution |
 |---|---|
 | "The compiled plugin is missing" | Run `setup.bat build`. |
-| Windows blocks the plugin (Smart App Control) | The plugin is compiled on your PC and not signed. Windows has no exception list for this feature; read [Microsoft's answers](https://learn.microsoft.com/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) before you decide to turn it off. |
+| Windows blocks the plugin (Smart App Control) | The plugin is compiled on your PC and not signed. Windows has no exception list for this feature; read [Microsoft's answers](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) before you decide to turn it off. |
 | Unreal is not found | Install 5.8, or set the environment variable `VIDMOCAP_UE` to its folder. |
 | "The tracker is not installed", or you moved the folder | Run `setup.bat` again. |
 | A phone cannot open the page | Same Wi-Fi, not a guest network? Network set to *Private*? Did you run `tools\allow_phones.bat`? The doctor checks the last two. |
