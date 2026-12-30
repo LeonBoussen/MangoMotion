@@ -109,7 +109,7 @@ The curve signs are measured; the right column is derived from them with FRotato
   with HeadControlSwitch = 1 when LLink_Face_Head is on.
 - **MHFDS mode:** raw `CTRL_expressions_*` names plus HeadControlSwitch, HeadRoll, HeadPitch, HeadYaw (degrees),
   HeadTranslationX/Y/Z, MHFDSVersion = 1, DisableFaceOverride = 1. This is what Epic's own sources send, so it is the best
-  choice for VidMocap too: same mapped curves for live and bake. `CTRL_expressions_mouthUp` must be in the list even if 0.
+  choice for Mango Motion too: same mapped curves for live and bake. `CTRL_expressions_mouthUp` must be in the list even if 0.
 
 ## 6. Epic sign-in: what needs it [V, from source; the calls themselves were not made]
 | step | needs login? |

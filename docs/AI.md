@@ -7,44 +7,67 @@ Facts, commands and rules for an agent that installs, uses or changes this proje
 
 ## What this is
 
-Repository MovVidCap; the Unreal plugin, panel and Python package are called VidMocap / `vidmocap`. Windows only, Unreal Engine 5.8.
+Mango Motion: a plugin for Unreal Engine 5.8, Windows only. `MangoMotion` in code and paths, `mangomotion` in Python. Until version 0.1.0 it was called
+MovVidCap / VidMocap; takes keep the extension `.vmtake.json`, and old assets still load.
 
 ```
 videos, phones, USB cameras -> Python tracker -> *.vmtake.json -> C++ plugin -> AnimSequence -> Level Sequence, FBX
                                                       \-> BVH + CSV
 ```
 
+Two parts: the **plugin** (one copy per project) and the **tracker installation**, called `<home>` here (Python, packages, models; once per PC, any
+folder). [PLUGIN.md](PLUGIN.md) is the contract for both.
+
 ## Install
 
-1. Check: Windows 64-bit, `git`, 10 GB free (3 GB without Unreal), a short path without special characters. Unreal 5.8 must be
-   installed by the user through the Epic Games Launcher; you cannot do that for them.
-2. Run, from cmd or PowerShell (keep the `.\`: some agent shells do not search the current folder):
-   ```bat
-   cmd /c "git clone https://github.com/LeonBoussen/MovVidCap.git && cd MovVidCap && set VIDMOCAP_NO_PAUSE=1&& .\setup.bat build"
-   ```
-   It downloads about 3 GB and compiles, so allow a long timeout or run it in the background. It is safe to run again.
-   Tell the user that `build` downloads Microsoft's compiler, which has its own licence.
-3. Exit codes of `setup.bat`: `0` = ready. `2` = installed, but the check found something: read the lines above it.
-   Anything else = failed: the last lines say what to do.
-4. Verify:
-   ```bat
-   cd tracker
-   .\.venv\Scripts\python -m vidmocap doctor
-   ```
-5. Start with `start_editor.bat`. The first start takes minutes (shaders).
+Check first: Windows 64-bit, free space, and a short path without special characters. Unreal 5.8 must be installed by the user through the Epic
+Games Launcher; you cannot do that for them. Ask which project gets the plugin, and where `<home>` may be (default suggestion: `D:\MangoMotion`
+or another short path).
 
-| Option | Adds |
+**1. Get the plugin.** Close Unreal first.
+- A zip `MangoMotion-<version>-UE5.8.zip` exists on [Releases](https://github.com/LeonBoussen/MangoMotion/releases): unpack it, so that
+  `YourProject\Plugins\MangoMotion\MangoMotion.uplugin` exists. 3 GB free is enough.
+- No release: build it (10 GB free). Run from cmd or PowerShell, and keep the `.\`, because some agent shells do not search the current folder:
+  ```bat
+  cmd /c "git clone https://github.com/LeonBoussen/MangoMotion.git && cd MangoMotion && set MANGOMOTION_NO_PAUSE=1&& .\setup.bat build && tools\package_plugin.bat"
+  ```
+  Then unpack the zip from `dist\` in the project. This also does step 2: the tracker goes to `.runtime\` in the clone, unless this PC already has one or `MANGOMOTION_HOME` is set. Keep the clone
+  then, or set `MANGOMOTION_HOME` first. Tell the user that `build` downloads Microsoft's compiler, which has its own licence.
+
+**2. Install the tracker**, if `%LOCALAPPDATA%\MangoMotion\install.json` does not exist yet. The user can press *Set up* in the panel, or you run:
+
+```bat
+powershell -NoProfile -ExecutionPolicy Bypass -File YourProject\Plugins\MangoMotion\Content\Python\Tracker\setup.ps1 -Dir D:\MangoMotion -Json
+```
+
+A download of about 1 GB (4 GB with `-Gpu`): allow a long timeout or run it in the background. `-Python FILE` uses the user's own 64-bit Python 3.12
+instead of downloading one. `-Json` prints one event per line, the last one is `done` or `error` with a
+`fix`. It is safe to stop and run again.
+
+**3. Verify**, with the working folder `YourProject\Plugins\MangoMotion\Content\Python\Tracker`:
+
+```bat
+<home>\venv\Scripts\python.exe -B -m mangomotion doctor
+```
+
+**4. Enable it:** open the project. If *Window > Mango Motion* is missing, add `{"Name": "MangoMotion", "Enabled": true}` to `Plugins` in the `.uproject` with
+Unreal closed. The first start can take minutes (shaders).
+
+| `setup.bat` in this repository | Adds |
 |---|---|
-| none | tracker, camera server, BVH export |
+| no option | tracker: camera server, tracking, BVH export |
 | `build` | private C++ compiler in `toolchain\`, compiled plugin |
-| `gpu` | RTMW3D body model for NVIDIA cards. Its training data is a [licence concern](../THIRD_PARTY.md) for commercial work: ask the user first |
+| `gpu` | RTMW3D body model for NVIDIA cards (`-Gpu` in `setup.ps1`). Its training data is a [licence concern](../THIRD_PARTY.md) for commercial work: ask the user first |
 
-**Leave to the user:** `tools\allow_phones.bat` (firewall rule, administrator prompt), setting a network to *Private*, any Epic
-login. Unreal in another place: environment variable `VIDMOCAP_UE`.
+Exit codes of `setup.bat`: `0` = ready. `2` = installed, but the check found something: read the lines above it. Anything else = failed: the last lines
+say what to do.
+
+**Leave to the user:** the firewall rule for phones (`allow_phones.bat` in the `Tracker` folder, also in `tools\`; administrator prompt), setting a network to *Private*, any Epic login.
 
 ## Commands
 
-Run from `tracker\` with `.venv\Scripts\python -m vidmocap <command>`; `--help` works everywhere.
+Run from `Plugins\MangoMotion\Content\Python\Tracker` with `<home>\venv\Scripts\python.exe -B -m mangomotion <command>`. `<home>` is in
+`%LOCALAPPDATA%\MangoMotion\install.json`. `-B` keeps Python from writing into the plugin folder. `--help` works everywhere.
 
 | Command | Use |
 |---|---|
@@ -60,9 +83,9 @@ Run from `tracker\` with `.venv\Scripts\python -m vidmocap <command>`; `--help` 
 Complete example without Unreal:
 
 ```bat
-.\.venv\Scripts\python -m vidmocap session --out D:\takes --name Scene1 --height 178 left.mp4 right.mp4 --face closeup.mp4
-.\.venv\Scripts\python -m vidmocap multi --session D:\takes\Scene1 --out-dir D:\takes
-.\.venv\Scripts\python -m vidmocap export --take D:\takes\Scene1_body.vmtake.json --take D:\takes\Scene1_face.vmtake.json --out D:\takes\Scene1.bvh
+<home>\venv\Scripts\python.exe -B -m mangomotion session --out D:\takes --name Scene1 --height 178 left.mp4 right.mp4 --face closeup.mp4
+<home>\venv\Scripts\python.exe -B -m mangomotion multi --session D:\takes\Scene1 --out-dir D:\takes
+<home>\venv\Scripts\python.exe -B -m mangomotion export --take D:\takes\Scene1_body.vmtake.json --take D:\takes\Scene1_face.vmtake.json --out D:\takes\Scene1.bvh
 ```
 
 **Output:** one JSON object per line on stdout; everything else goes to stderr. Exit code 0 = success.
@@ -73,9 +96,17 @@ Complete example without Unreal:
 
 ## Drive Unreal through MCP
 
-While the project is open the editor serves MCP at `http://127.0.0.1:8765/mcp`; [`.mcp.json`](../.mcp.json) registers it for Claude Code.
-Change the port with `-ModelContextProtocolPort=N`. Epic's server offers `list_toolsets`, `describe_toolset` and
-`call_tool`; ours is in `VidMocapToolset`. Call `list_toolsets` for its full name. **Send every argument, also the optional ones.**
+Optional; the panel works without it. It uses two Epic plugins that are off by default: **ModelContextProtocol** (shown as *Unreal MCP*) and
+**ToolsetRegistry**. In the user's own project:
+1. Enable both in *Edit > Plugins* and restart.
+2. Switch the server on: *Editor Preferences > Model Context Protocol*, start automatically. Epic's default address is `http://127.0.0.1:8000/mcp`.
+3. Register that address with the agent, for example `claude mcp add --transport http unreal http://127.0.0.1:8000/mcp`.
+
+The test project `MocapStudio` has this done, on port **8765**, and [`.mcp.json`](../.mcp.json) registers that for Claude Code. Change the port with
+`-ModelContextProtocolPort=N`.
+
+Epic's server offers `list_toolsets`, `describe_toolset` and
+`call_tool`; ours is in `MangoMotionToolset`. Call `list_toolsets` for its full name. **Send every argument, also the optional ones.**
 
 | Tool | Arguments |
 |---|---|
@@ -108,13 +139,16 @@ Default meshes that come with Unreal: `/MetaHumanCharacter/Body/IdentityTemplate
 
 | Path | What |
 |---|---|
-| `tracker/vidmocap/` | Python package. Each command is `cli_<name>.py`; keep its top-level imports light |
-| `tracker/vidmocap/multiview/` | self-calibration, synchronisation and fusion of several cameras; map in its `__init__.py` |
-| `tracker/vidmocap/studio/` | camera server: HTTPS for phones, control API on 127.0.0.1 with a token |
-| `MocapStudio/Plugins/VidMocap/Source/VidMocap/` | runtime: take loader, pose solver, Live Link source, performer actor, settings |
-| `MocapStudio/Plugins/VidMocap/Source/VidMocapEditor/` | editor: `SVidMocapPanel` (panel), `VidMocapTracker` and `VidMocapStudio` (child processes), `VidMocapEditorLibrary` (import, cutscene, export) |
-| `MocapStudio/Plugins/VidMocap/Content/Python/vidmocap_ue/toolset.py` | the MCP tools |
-| `tools/` | setup, build, tests, release. `tools/dev/` holds maintainer checks |
+| `Plugins/MangoMotion/Content/Python/Tracker/mangomotion/` | Python package. Each command is `cli_<name>.py`; keep its top-level imports light |
+| `.../mangomotion/multiview/` | self-calibration, synchronisation and fusion of several cameras; map in its `__init__.py` |
+| `.../mangomotion/studio/` | camera server: HTTPS for phones, control API on 127.0.0.1 with a token |
+| `Plugins/MangoMotion/Content/Python/Tracker/setup.ps1` | installs `<home>`; used by the panel and by `setup.bat` |
+| `Plugins/MangoMotion/Source/MangoMotion/` | runtime: take loader, pose solver, Live Link source, performer actor, settings |
+| `Plugins/MangoMotion/Source/MangoMotionEditor/` | editor: `SMangoMotionPanel` (panel), `SMangoMotionSetup` + `MangoMotionSetup` (first-time setup), `MangoMotionHome` (finds `<home>`), `MangoMotionProjectCheck` (what the project misses), `MangoMotionTracker` and `MangoMotionStudio` (child processes), `MangoMotionEditorLibrary` (import, cutscene, export) |
+| `Plugins/MangoMotion/Content/Python/mangomotion_ue/toolset.py` | the MCP tools |
+| `MocapStudio/` | test project without C++; loads the plugin from `Plugins/` |
+| `tests/tracker/` | tracker tests |
+| `tools/` | build, packaging, tests, phone access. `tools/dev/` holds maintainer checks |
 
 Contracts: [PROTOCOL.md](PROTOCOL.md) between tracker and plugin, [MULTICAM.md](MULTICAM.md) for sessions and the camera server. Change
 the contract and both sides together.
@@ -124,11 +158,11 @@ always the performer's left.
 
 ## Settings
 
-`Project Settings > Plugins > VidMocap`, section `[/Script/VidMocap.VidMocapSettings]` in `MocapStudio/Config/DefaultGame.ini`. Put personal
-values, such as your own character, in `MocapStudio/Config/UserGame.ini`: Unreal reads it last and git ignores it.
+*Project Settings > Plugins > Mango Motion*, section `[/Script/MangoMotion.MangoMotionSettings]` in `Config/DefaultGame.ini` of the project. In this repository, put
+personal values, such as your own character, in `MocapStudio/Config/UserGame.ini`: Unreal reads it last and git ignores it.
 
 ```ini
-[/Script/VidMocap.VidMocapSettings]
+[/Script/MangoMotion.MangoMotionSettings]
 DefaultBodyMesh=/Game/MyHero/Body.Body
 DefaultFaceMesh=/Game/MyHero/Face.Face
 LiveBodyMesh=/Game/MyHero/Body.Body
@@ -137,30 +171,35 @@ PhoneNetworkAddress=192.168.1.10
 
 | Environment variable | Meaning |
 |---|---|
-| `VIDMOCAP_UE` | folder of Unreal Engine 5.8 |
-| `VIDMOCAP_NO_PAUSE` | batch files do not wait for a key |
-| `VIDMOCAP_FAKE_USB` | `Name=video.mp4;Other=video2.mp4`: video files instead of real USB cameras in the camera server |
+| `MANGOMOTION_HOME` | tracker installation to use; wins from the project setting *Tracker folder* and from `install.json` |
+| `MANGOMOTION_UE` | folder of Unreal Engine 5.8, for the batch files |
+| `MANGOMOTION_NO_PAUSE` | batch files do not wait for a key |
+| `MANGOMOTION_FAKE_USB` | `Name=video.mp4;Other=video2.mp4`: video files instead of real USB cameras in the camera server |
 
 ## Develop and test
 
 ```bat
 tools\build.bat                                             :: close Unreal first
 tools\run_tests.bat                                         :: plugin tests, report in MocapStudio\Saved\Logs\tests.log
-tracker\.venv\Scripts\python -m pytest tracker\tests        :: tracker tests, a few minutes
+<home>\venv\Scripts\python.exe -B -m pytest tests\tracker   :: tracker tests, a few minutes
+tools\package_plugin.bat                                    :: zip for other projects, in dist\
 ```
 
 Tests that need local footage in `media\` or Chrome are skipped when those are missing. The checks in `tools\dev` also need the
 maintainer's own level, character and footage, which are not in this repository. Useful ones: `studio_check.bat` (camera
 subsystem and its faults), `face_check.bat` + `face_flow.py` (face layer, with real clicks), `demo.bat` + `sheet.py` (stills to look at).
-`tracker\tools\eval_multiview.py` measures accuracy.
+`tools\dev\eval_multiview.py` measures accuracy.
 
-After a change in `tracker\requirements*.txt` run `tools\update_locks.bat`.
+After a change in `requirements*.txt` of the tracker run `tools\update_locks.bat`. Every installation then asks for *Set up* again.
 
 ## Rules
 
-- **Never switch on a real camera in an automated test.** Use a video file or `VIDMOCAP_FAKE_USB`.
+- **Never switch on a real camera in an automated test.** Use a video file or `MANGOMOTION_FAKE_USB`.
 - Never commit Unreal content (`MocapStudio/Content`), recordings, models, tokens or keys.
 - The editor adds `[/Script/AndroidFileServerEditor...]` with a `SecurityToken` to `DefaultEngine.ini`. Leave that section out of commits.
+- `UMangoMotionSetupSubsystem::StartSetup` downloads: only the button in the panel may call it, no script and no MCP tool.
+- Never write into the plugin folder at run time: it may be shared or read-only.
+- Keep the [rules of Epic's store](PLUGIN.md#rules-of-epics-store-fab): file names, copyright line, no download or program start without a click.
 - No Epic login, firewall or network change without the user's explicit consent.
 - Do not run an editor, the solver and simulated phones beside other heavy jobs: memory fills up quickly.
 - Check licences of code **and** weights **and** body model before you add a tracking model. "MIT" repositories that need SMPL, SMPL-X or
