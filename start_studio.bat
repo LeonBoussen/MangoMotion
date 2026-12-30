@@ -6,8 +6,10 @@ setlocal
 set "ROOT=%~dp0"
 set "TAKES=%~1"
 if not defined TAKES set "TAKES=%ROOT%MocapStudio\Takes"
-set "PY=%ROOT%tracker\.venv\Scripts\python.exe"
-if not exist "%PY%" (
+set "TRACKER=%ROOT%Plugins\MangoMotion\Content\Python\Tracker"
+set "PY="
+for /f "usebackq delims=" %%P in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%TRACKER%\find_home.ps1"`) do set "PY=%%P"
+if not defined PY (
   echo The tracker is not installed yet. Double-click setup.bat first.
   goto :fail
 )
@@ -17,12 +19,13 @@ echo Phones on the same network can join after you ran tools\allow_phones.bat on
 echo If Windows Firewall asks a question about Python: do not press Cancel, that blocks phones for good.
 echo Close this window, or press Ctrl+C, to stop. Wait until all uploads are done.
 echo.
-cd /d "%ROOT%tracker"
-"%PY%" -m vidmocap studio --takes-dir "%TAKES%" --open %2 %3 %4 %5 %6 %7 %8 %9 >nul
+cd /d "%TRACKER%"
+"%PY%" -B -m mangomotion studio --takes-dir "%TAKES%" --open %2 %3 %4 %5 %6 %7 %8 %9 >nul
 if not errorlevel 1 exit /b 0
 echo.
 echo The studio stopped with an error, see above. For a check of this PC run:
-echo   cd /d "%ROOT%tracker"  and then  .venv\Scripts\python -m vidmocap doctor
+echo   cd /d "%TRACKER%"
+echo   "%PY%" -B -m mangomotion doctor
 :fail
-if not defined VIDMOCAP_NO_PAUSE pause
+if not defined MANGOMOTION_NO_PAUSE pause
 exit /b 1

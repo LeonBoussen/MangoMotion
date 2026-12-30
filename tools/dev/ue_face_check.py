@@ -1,10 +1,11 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Editor side of face_check.bat: the panel opens on a copy of LS_Demo, as if a face is added another day. Writes the layers of the cutscene to
 _scratch/unreal/face_layers.json every second; quits, and removes its own assets, when _scratch/unreal/face_quit appears or after 10 minutes."""
 import json, os, time
 import unreal
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/")
 W = ROOT + "/_scratch/unreal/"; SEQ = "/Game/Mocap/Test/LS_FaceFlow"; ANIM = "/Game/Mocap/AS_FaceFlow_Face"; EAL = unreal.EditorAssetLibrary; LL = unreal.LevelSequenceEditorBlueprintLibrary
-SET = unreal.get_default_object(unreal.VidMocapSettings); SET.set_editor_property("phone_network_address", "127.0.0.1"); SET.set_editor_property("takes_directory", W + "takes_face")
+SET = unreal.get_default_object(unreal.MangoMotionSettings); SET.set_editor_property("phone_network_address", "127.0.0.1"); SET.set_editor_property("takes_directory", W + "takes_face")
 os.makedirs(W, exist_ok=True)
 for f in ("face_quit", "face_layers.json"):
     if os.path.exists(W + f): os.remove(W + f)
@@ -24,7 +25,7 @@ def layers():
     return out
 def tick(dt):
     n[0] += 1
-    if n[0] == 60: LL.open_level_sequence(seq); unreal.get_editor_subsystem(unreal.EditorUtilitySubsystem).spawn_registered_tab_by_id("VidMocap"); unreal.log("FACE READY")
+    if n[0] == 60: LL.open_level_sequence(seq); unreal.get_editor_subsystem(unreal.EditorUtilitySubsystem).spawn_registered_tab_by_id("MangoMotion"); unreal.log("FACE READY")
     if n[0] > 60 and n[0] % 10 == 0:
         with open(W + "face_layers.json", "w") as f: json.dump(layers(), f)
     if n[0] % 30 == 0 and (os.path.exists(W + "face_quit") or time.time() - t0 > 600):

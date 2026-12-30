@@ -1,10 +1,11 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Live record and stop through the editor subsystem, with a video as source. Then keeps the editor open for chain_check.py."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/")
 import os, unreal
 unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/Mocap/L_Studio")
-T = unreal.get_editor_subsystem(unreal.VidMocapTrackerSubsystem); mh = [a for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors() if a.get_actor_label() == "Performer_MetaHuman"][0]
-unreal.VidMocapEditorLibrary.ensure_live_link_source(); mh.set_live_preview(True); st = {"t": 0.0, "s": 0, "z": []}
+T = unreal.get_editor_subsystem(unreal.MangoMotionTrackerSubsystem); mh = [a for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors() if a.get_actor_label() == "Performer_MetaHuman"][0]
+unreal.MangoMotionEditorLibrary.ensure_live_link_source(); mh.set_live_preview(True); st = {"t": 0.0, "s": 0, "z": []}
 FLAG = ROOT + "/_scratch/chain_done"
 if os.path.exists(FLAG) and not os.environ.get('VM_LIVE_ONLY'): os.remove(FLAG)
 def tick(dt):

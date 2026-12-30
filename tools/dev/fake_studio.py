@@ -1,10 +1,11 @@
 """Stand-in for the Python tracker, for testing the Unreal panel without phones, cameras or GPU work. Follows docs/MULTICAM.md.
-  python tools/dev/fake_studio.py --install DIR     makes DIR a tracker folder that runs this file; point TrackerDirectory at it
+  python tools/dev/fake_studio.py --install DIR     makes DIR a tracker installation that runs this file; point the setting Tracker folder at it
 DIR/mode.txt picks a fault: crash (server dies after 12 s), hang (stops answering), nostart (error before it is up), refuse (record fails);
 "real" runs the real camera server and fakes only the rest."""
 import json, os, secrets, shutil, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+TRACKER = os.path.join(ROOT, "Plugins", "MangoMotion", "Content", "Python", "Tracker"); REAL = sys.executable     # Python of the real installation
 SAMPLES = os.path.join(ROOT, "media", "takes")
 
 
@@ -12,17 +13,27 @@ def emit(event, **k): print(json.dumps({"event": event, **k}), flush=True)
 def opt(args, name, default=None): return args[args.index(name) + 1] if name in args else default
 
 
-def install(target):
-    os.makedirs(os.path.join(target, "vidmocap"), exist_ok=True)
-    if not os.path.exists(os.path.join(target, ".venv")):
-        subprocess.check_call(["cmd", "/c", "mklink", "/J", os.path.join(target, ".venv").replace("/", "\\"), os.path.join(ROOT, "tracker", ".venv")])
-    open(os.path.join(target, "vidmocap", "__init__.py"), "w").close()
-    with open(os.path.join(target, "vidmocap", "__main__.py"), "w") as f:
-        f.write(f"import sys\nsys.path.insert(0, {HERE!r})\nimport fake_studio\nfake_studio.main(sys.argv[1:])\n")
+def install(home):
+    """The plugin runs `<home>/venv/Scripts/python -m mangomotion ...` in its own Tracker folder. This Python starts us instead of the package."""
+    if not os.path.exists(os.path.join(home, "venv", "Scripts", "python.exe")): subprocess.check_call([sys._base_executable, "-m", "venv", "--without-pip", os.path.join(home, "venv")])
+    with open(os.path.join(home, "venv", "Lib", "site-packages", "sitecustomize.py"), "w") as f:
+        f.write(f"""import os, sys
+if "mangomotion" in sys.orig_argv:
+    code = 1
+    try:
+        sys.path.insert(0, {HERE!r}); sys.dont_write_bytecode = True
+        import fake_studio
+        fake_studio.REAL = {sys.executable!r}; fake_studio.main(sys.orig_argv[sys.orig_argv.index("mangomotion") + 1:]); code = 0
+    except SystemExit as e: code = e.code if isinstance(e.code, int) else int(bool(e.code))
+    except BaseException:
+        import traceback; traceback.print_exc()
+    sys.stdout.flush(); os._exit(code)
+""")
+    shutil.copyfile(os.path.join(os.path.dirname(sys.prefix), "ready.json"), os.path.join(home, "ready.json"))
 
 
 def mode():
-    try: return open("mode.txt").read().strip()      # the plugin starts us in the tracker folder
+    try: return open(os.path.join(os.path.dirname(sys.prefix), "mode.txt")).read().strip()
     except OSError: return ""
 
 
@@ -97,7 +108,7 @@ def studio(a):
             self.send_response(code); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
         def go(self, body):
             if mode() == "hang" and time.time() - s.t0 > 12: time.sleep(60)
-            if self.headers.get("X-VidMocap-Token") != s.token: return self.reply(403, {"ok": False, "error": "Wrong token"})
+            if self.headers.get("X-MangoMotion-Token") != s.token: return self.reply(403, {"ok": False, "error": "Wrong token"})
             with s.lock:
                 if body is not None: return self.reply(200, s.post(self.path, body))
                 if self.path == "/api/state": return self.reply(200, s.state())
@@ -147,7 +158,7 @@ def main(a):
                 files.append(os.path.join(opt(a, "--out-dir"), f"{opt(a, '--name')}_{kind}.vmtake.json")); shutil.copyfile(src, files[-1])
         emit("done", files=files)
     elif cmd in ("export", "offline") or real:       # the real one is quick
-        sys.exit(subprocess.call([sys.executable, "-m", "vidmocap", cmd, *a], cwd=os.path.join(ROOT, "tracker")))
+        sys.exit(subprocess.call([REAL, "-B", "-m", "mangomotion", cmd, *a], cwd=TRACKER, env={k: v for k, v in os.environ.items() if k != "MANGOMOTION_HOME"}))
     else: emit("error", message=f"The fake tracker has no '{cmd}'"); sys.exit(1)
 
 

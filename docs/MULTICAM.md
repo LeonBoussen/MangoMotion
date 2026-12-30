@@ -27,13 +27,13 @@ calibration.json (written by the solver, reusable while the cameras have not mov
 ```
 World = PROTOCOL.md space (UE cm, Z up, left-handed). `x_cam = R * X_world + t` with OpenCV camera axes (x right, y down, z forward).
 
-## Commands (each lives in `tracker/vidmocap/cli_<name>.py` with `add_args(parser)` and `run(args)`; keep top-level imports light)
+## Commands (each lives in `Plugins/MangoMotion/Content/Python/Tracker/mangomotion/cli_<name>.py` with `add_args(parser)` and `run(args)`; keep top-level imports light)
 ```
-python -m vidmocap studio  --takes-dir DIR [--port 8443] [--control-port 0] [--stop-file F] [--stdin-stop] [--host IP]
-python -m vidmocap session --out DIR --name NAME [--height CM] [--face FILE] VIDEO VIDEO ...     (ordinary videos -> session folder)
-python -m vidmocap multi   --session DIR --out-dir DIR [--name NAME] [--mode body|face|both] [--height CM] [--calibration FILE] [--report FILE]
-python -m vidmocap export  --take FILE [--take FILE] --out FILE.bvh
-python -m vidmocap doctor  [--fix]
+python -m mangomotion studio  --takes-dir DIR [--port 8443] [--control-port 0] [--stop-file F] [--stdin-stop] [--host IP]
+python -m mangomotion session --out DIR --name NAME [--height CM] [--face FILE] VIDEO VIDEO ...     (ordinary videos -> session folder)
+python -m mangomotion multi   --session DIR --out-dir DIR [--name NAME] [--mode body|face|both] [--height CM] [--calibration FILE] [--report FILE]
+python -m mangomotion export  --take FILE [--take FILE] --out FILE.bvh
+python -m mangomotion doctor  [--fix]
 ```
 stdout events as in PROTOCOL.md. `multi` also emits
 `{"event":"quality","cameras":[{"id","used":true,"reproj_px":3.1,"coverage":0.93,"note":""}],"score":0..100,"advice":["plain English tips"]}`.
@@ -41,7 +41,7 @@ stdout events as in PROTOCOL.md. `multi` also emits
 ## Studio server (used by phones, the PC browser page, and the Unreal panel)
 Prints once ready: `{"event":"studio","control":"http://127.0.0.1:PORT","token":"...","operator_url":"http://127.0.0.1:PORT/?token=...","join_url":"https://192.168.1.10:8443/j/CODE","qr_png":"C:/.../qr.png"}`.
 Phones use HTTPS on the LAN (browsers only give camera access to secure pages). Control is a second listener on 127.0.0.1 only.
-Every control call needs header `X-VidMocap-Token`. JSON in and out:
+Every control call needs header `X-MangoMotion-Token`. JSON in and out:
 ```
 GET  /api/state -> {"recording":false,"session":null,"join_url":"...","elapsed":0.0,"cameras":[{"id","label","type","role","connected":true,
        "ready":true,"recording":false,"battery":0.8,"width","height","fps","sync_ms":4.0,"upload":1.0,"error":null,"thumb":"/api/thumb/cam1"}],

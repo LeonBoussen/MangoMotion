@@ -1,3 +1,4 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Measures whether the face mesh stays on the body while a cutscene with travel plays."""
 import unreal
 unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/Mocap/L_Studio"); seq = unreal.load_asset("/Game/Mocap/LS_Demo")

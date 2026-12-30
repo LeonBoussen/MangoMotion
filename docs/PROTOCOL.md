@@ -1,7 +1,7 @@
-# VidMocap data contract (v1)
+# Mango Motion data contract (v1)
 
-The Python tracker (`tracker`) turns video into joint positions and face curves.
-The Unreal plugin (`VidMocap`) solves those into bone rotations and curves. This file is the only
+The Python tracker (`Plugins/MangoMotion/Content/Python/Tracker`) turns video into joint positions and face curves.
+The C++ part of the plugin solves those into bone rotations and curves. This file is the only
 interface between the two.
 
 ## Coordinates
@@ -34,6 +34,7 @@ Left/right are the performer's own. `head` = `[pitch, yaw, roll]` in degrees, Un
 0 = looking along +X.
 
 ## Take file: `*.vmtake.json`
+The extension comes from the time when the plugin was called VidMocap. It stays, so that old takes keep working.
 ```json
 {"version":1, "kind":"body", "fps":30.0, "frame_count":2,
  "source":{"type":"video","path":"...","width":1920,"height":1080,"start":0.0},
@@ -55,10 +56,11 @@ One JSON datagram per frame and kind:
 Positions have at most 2 decimals and weights 4, which keeps a datagram below 8 KB.
 
 ## Tracker command line
+Which Python to use and from which folder: [PLUGIN.md](PLUGIN.md#the-tracker-installation).
 ```
-python -m vidmocap offline --mode body|face|both --input VIDEO --out-dir DIR [--name NAME] [--fps 30] [--start S] [--end S]
-python -m vidmocap live    --mode body|face|both --source 0|VIDEO [--port 54321] [--preview] [--record DIR --name NAME]
-python -m vidmocap devices
+python -m mangomotion offline --mode body|face|both --input VIDEO --out-dir DIR [--name NAME] [--fps 30] [--start S] [--end S]
+python -m mangomotion live    --mode body|face|both --source 0|VIDEO [--port 54321] [--preview] [--record DIR --name NAME]
+python -m mangomotion devices
 ```
 `offline` writes `NAME_body.vmtake.json` / `NAME_face.vmtake.json`.
 stdout is machine readable, one JSON object per line:

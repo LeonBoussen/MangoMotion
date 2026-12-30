@@ -3,6 +3,8 @@
 *.bat text eol=crlf
 *.ps1 text eol=crlf
 *.sh text eol=lf
+# their SHA-256 is compared, so they must be the same on every PC
+*.lock text eol=lf
 *.png binary
 *.gif binary
 *.mp4 binary

@@ -1,9 +1,10 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Live path check: sends take frames as tracker datagrams to the editor's own Live Link source and measures the character."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/")
 import json, socket, unreal
 B = json.load(open(ROOT + "/media/synthetic/synthetic_body.vmtake.json"))["frames"]; F = json.load(open(ROOT + "/media/synthetic/synthetic_face.vmtake.json"))["frames"]
-lib = unreal.VidMocapEditorLibrary; sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+lib = unreal.MangoMotionEditorLibrary; sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/Mocap/L_Studio")
 mh = [a for a in sub.get_all_level_actors() if a.get_actor_label() == "Performer_MetaHuman"][0]
 mn = [a for a in sub.get_all_level_actors() if a.get_actor_label() == "Performer_Manny"][0]   # control: a plain looping animation must move

@@ -1,6 +1,6 @@
 # Design plan
 
-Where markerless motion capture stands in December 2026, what other projects do well and badly, and what MovVidCap should build next.
+Where markerless motion capture stands in December 2026, what other projects do well and badly, and what Mango Motion should build next.
 
 **How sure is this?** Based on web research on 29 December 2026: papers, repositories, licence files, vendor pages, forums and issue
 trackers. Numbers come from the linked source, not from our own tests, and numbers from different papers cannot be compared with each
@@ -18,7 +18,7 @@ are a reading by non-lawyers.
    [1][4]. Rokoko is ending its dual-camera mode because setup was "still quite cumbersome" and one camera gave better data [5]. So ours must be
    **easy and visibly better**.
 3. **Adding a face later is badly served everywhere.** Forum threads from 2021 to 2026 describe heads that come off and lost head rotation
-   [6][7]. We found no product with a guided way to do it. MovVidCap now has one.
+   [6][7]. We found no product with a guided way to do it. Mango Motion now has one.
 4. **The biggest risk is that we measured only digital performers.** A test on real footage comes before any new model.
 
 ## The cutting edge
@@ -79,7 +79,9 @@ Two cloud services closed this year: Meshcapade, after Epic bought it, and Radic
 
 ## Roadmap
 
-### Done in this version
+### Done
+- **A real plugin, easy to install** (0.2.0). Copy one folder into any Unreal 5.8 project, also without C++, and press *Set up*. The tracker is
+  installed once per PC and shared by all projects. How it is built: [PLUGIN.md](PLUGIN.md).
 - **Guided face layer.** *Add / replace face layer* asks for a phone, webcam, video or existing animation. It shows the picture, plays the
   cutscene while you act, stops at the end, and puts the face in sync by the clocks of both. The body keeps its head movement.
 

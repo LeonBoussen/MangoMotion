@@ -1,4 +1,4 @@
-"""Talks to the running editor's MCP server: handshake, tool list, VidMocap toolset."""
+"""Talks to the running editor's MCP server: handshake, tool list, MangoMotion toolset."""
 import json, sys, time, urllib.request
 URL = "http://127.0.0.1:8765/mcp"; sid = None; n = 0
 def rpc(method, params=None, note=False):
@@ -19,6 +19,6 @@ else: sys.exit(f"no server: {err}")
 print("server:", r["result"]["serverInfo"]); rpc("notifications/initialized", {}, True)
 print("tools:", [t["name"] for t in rpc("tools/list", {})["result"]["tools"]])
 def call(name, **a): return rpc("tools/call", {"name": name, "arguments": a})
-txt = json.dumps(call("list_toolsets")); print("VidMocap listed:", "vidmocap" in txt.lower(), "| chars", len(txt))
+txt = json.dumps(call("list_toolsets")); print("MangoMotion listed:", "mangomotion" in txt.lower(), "| chars", len(txt))
 for t in rpc("tools/list", {})["result"]["tools"]: print(t["name"], json.dumps(t["inputSchema"])[:300])
-print("tracker_status ->", json.dumps(call("call_tool", toolset_name="vidmocap_ue.toolset.VidMocapToolset", tool_name="tracker_status", arguments={}))[:400])
+print("tracker_status ->", json.dumps(call("call_tool", toolset_name="mangomotion_ue.toolset.MangoMotionToolset", tool_name="tracker_status", arguments={}))[:400])

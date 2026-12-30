@@ -1,10 +1,11 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Exports animations as FBX, imports the files again as new assets and compares every bone. Also face curves against the take.
 Run through tools\\export_check.bat after tools\\studio_check.bat. Read the EXPORT lines in MocapStudio\\Saved\\Logs\\export.log. Saves nothing in the project."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/")
 import json, time, unreal
 OUT = ROOT + "/_scratch/unreal/export"; TMP = "/Game/Mocap/Test/FbxBack"
-LIB = unreal.VidMocapEditorLibrary; X = unreal.AnimPoseExtensions; A = unreal.AnimationLibrary; W = unreal.AnimPoseSpaces.WORLD
+LIB = unreal.MangoMotionEditorLibrary; X = unreal.AnimPoseExtensions; A = unreal.AnimationLibrary; W = unreal.AnimPoseSpaces.WORLD
 
 
 def bring_in(path, name, skeleton):

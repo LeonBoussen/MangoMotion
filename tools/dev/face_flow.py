@@ -1,3 +1,4 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Presses the buttons of the face layer in the editor that face_check.bat opened. Pictures and the result go to _scratch/unreal/face_*."""
 import base64, ctypes, json, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(os.path.dirname(HERE)).replace(os.sep, "/") + "/_scratch/unreal/"
@@ -6,9 +7,9 @@ def tool(n, **a): return call("call_tool", toolset_name="SlateInspectorToolset.S
 def text(r): return json.loads(r["result"]["content"][0]["text"]).get("returnValue")
 def snap(): return text(tool("Snapshot", Ref="", MaxDepth=60, bIncludeSourceLocations=False))
 def windows(): return re.split(r"(?m)^(?=window)", snap())
-def area(title="VidMocap"): return next((p for p in windows() if re.match(r'window "[^"]*' + title, p)), "")
+def area(title="Mango Motion"): return next((p for p in windows() if re.match(r'window "[^"]*' + title, p)), "")
 T0 = time.time(); log = lambda m: print(f"{time.time() - T0:5.1f} {m}", flush=True)
-def shot(name, title="VidMocap"):
+def shot(name, title="Mango Motion"):
     r = re.match(r"window[^\n]*\[ref=(\w+)\]", area(title)).group(1); k = re.search(r"[A-Za-z0-9+/=]{5000,}", json.dumps(tool("Screenshot", Ref=r)))
     if k: open(W + f"face_{name}.png", "wb").write(base64.b64decode(k.group(0)))
 def click(label, where=None):
@@ -35,7 +36,7 @@ def aside(title, x, y, w, h):
 layers = lambda: json.load(open(W + "face_layers.json"))
 def lines(pat): return [l.strip()[:230] for l in area().splitlines() if re.search(pat, l)]
 if __name__ == "__main__":
-    aside("Sequencer", 0, 0, 640, 400); aside("VidMocap", 680, 5, 1060, 1010); tool("Observe", Ref="", MaxDepth=60); until("Add . replace face layer|Show code for the phone", 20, "panel is drawn"); before = layers(); "Show code for the phone" in area() or click('button "Add / replace face layer"'); time.sleep(1); shot("1_open"); log(lines("Face layer|What films|LS_|Record with|Show code"))
+    aside("Sequencer", 0, 0, 640, 400); aside("Mango Motion", 680, 5, 1060, 1010); tool("Observe", Ref="", MaxDepth=60); until("Add . replace face layer|Show code for the phone", 20, "panel is drawn"); before = layers(); "Show code for the phone" in area() or click('button "Add / replace face layer"'); time.sleep(1); shot("1_open"); log(lines("Face layer|What films|LS_|Record with|Show code"))
     a = area(); k = a.index('"Record with a phone"'); click(re.escape(a[:k].splitlines()[-2].strip().split(" [pos")[0]), a[a[:k].rindex("combobox"):]); time.sleep(1); shot("2_menu", "")
     menu = [p for p in windows() if "Use a video file" in p][-1]; log([l.strip()[:80] for l in menu.splitlines() if re.search("Record with|Use a|Existing", l)])
     click(r'"Record with (?!a phone)', menu); time.sleep(1); click('button "Turn camera on"'); until(r"Ready\. Press Record face", 30, "camera is ready"); time.sleep(1.5); shot("3_ready")

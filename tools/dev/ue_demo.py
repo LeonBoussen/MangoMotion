@@ -1,3 +1,4 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """End-to-end check inside the editor: takes -> AnimSequences -> level + cutscene -> rendered stills.
 Run through tools\\demo.bat BODY.vmtake.json [FACE.vmtake.json]. Body is built and saved first, then the face layer is added."""
 import os
@@ -5,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 import json, os, sys, unreal
 OUT = ROOT + "/renders"; F = "/Game/Mocap"; MAP = "/Game/Mocap/L_Studio"
 body_take = os.environ["VM_BODY"]; face_take = os.environ.get("VM_FACE", "")
-lib = unreal.VidMocapEditorLibrary; eal = unreal.EditorAssetLibrary
+lib = unreal.MangoMotionEditorLibrary; eal = unreal.EditorAssetLibrary
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem); eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 os.makedirs(OUT, exist_ok=True)
 SKB = unreal.load_asset("/Game/MetaHumans/VidMH_Geo/VidMH_Body"); SKF = unreal.load_asset("/Game/MetaHumans/VidMH_Geo/VidMH_Head")
@@ -22,9 +23,9 @@ def setup():
         for a in eas.get_all_level_actors():
             if a.get_actor_label() == label: return a
         a = eas.spawn_actor_from_class(cls, loc, rot); a.set_actor_label(label); return a
-    mh = actor("Performer_MetaHuman", unreal.VidMocapPerformer, unreal.Vector(0, -100, 0))
+    mh = actor("Performer_MetaHuman", unreal.MangoMotionPerformer, unreal.Vector(0, -100, 0))
     mh.set_editor_property("body_mesh", SKB); mh.set_editor_property("face_mesh", SKF)
-    mn = actor("Performer_Manny", unreal.VidMocapPerformer, unreal.Vector(0, 100, 0))
+    mn = actor("Performer_Manny", unreal.MangoMotionPerformer, unreal.Vector(0, 100, 0))
     mn.set_editor_property("face_mesh", None); mn.set_editor_property("body_mesh", MANNY)
     key = actor("Key_Light", unreal.RectLight, unreal.Vector(350, 120, 260))
     key.set_actor_rotation(unreal.MathLibrary.find_look_at_rotation(key.get_actor_location(), unreal.Vector(0, 0, 130)), False)

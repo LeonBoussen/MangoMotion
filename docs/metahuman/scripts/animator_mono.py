@@ -1,12 +1,12 @@
 """Epic's MetaHuman Animator on an ordinary video (optional face pass, UE 5.8). Needs the MetaHuman (Animator) plugin and a GPU; no calibration/identity/depth.
 Input: directory with extracted frames only (f_00000.png ...; see extract_frames.py). Writes a face AnimSequence with CTRL_expressions_* + Head* curves.
-Env: VMH_FRAMES (dir), VMH_FPS (30), VMH_DEST (/Game/VidMocap/Animator), VMH_TAKE (Take), VMH_START, VMH_END (exclusive), VMH_HEAD (1: export head curves), VMH_QUIT (1: quit the editor when done).
+Env: VMH_FRAMES (dir), VMH_FPS (30), VMH_DEST (/Game/MangoMotion/Animator), VMH_TAKE (Take), VMH_START, VMH_END (exclusive), VMH_HEAD (1: export head curves), VMH_QUIT (1: quit the editor when done).
 From the shell: VMH_QUIT=1 run_ue_script.sh PROJECT animator_mono.py --gpu   (without --gpu there is no RHI and can_process() is False)"""
 import unreal, os, time, traceback
 def _new(name,dest,cls,fac):
     p=f"{dest}/{name}"
     return unreal.load_asset(p) if unreal.EditorAssetLibrary.does_asset_exist(p) else unreal.AssetToolsHelpers.get_asset_tools().create_asset(name,dest,cls,fac)
-def run(frames, fps=30.0, dest="/Game/VidMocap/Animator", take="Take", start=None, end=None, head=True, skeleton="/MetaHumanCharacter/Face/Face_Archetype_Skeleton"):
+def run(frames, fps=30.0, dest="/Game/MangoMotion/Animator", take="Take", start=None, end=None, head=True, skeleton="/MetaHumanCharacter/Face/Face_Archetype_Skeleton"):
     E=unreal.EditorAssetLibrary; assert os.path.isdir(frames), frames
     img=_new(take+"_Img",dest,unreal.ImgMediaSource,unreal.ImgMediaSourceFactoryNew()); img.set_sequence_path(frames.replace("\\","/")); num=round(fps*1000)
     img.set_editor_property("frame_rate_override",unreal.FrameRate(num,1000) if num%1000 else unreal.FrameRate(num//1000,1))
@@ -26,6 +26,6 @@ def run(frames, fps=30.0, dest="/Game/VidMocap/Animator", take="Take", start=Non
     unreal.log(f"VMH animator sequence: {seq.get_path_name()} length={seq.get_play_length():.2f}"); return seq
 if __name__=="__main__":
     e=os.environ; i=lambda k:int(e[k]) if k in e else None
-    try: run(e["VMH_FRAMES"],float(e.get("VMH_FPS","30")),e.get("VMH_DEST","/Game/VidMocap/Animator"),e.get("VMH_TAKE","Take"),i("VMH_START"),i("VMH_END"),e.get("VMH_HEAD","1")!="0")
+    try: run(e["VMH_FRAMES"],float(e.get("VMH_FPS","30")),e.get("VMH_DEST","/Game/MangoMotion/Animator"),e.get("VMH_TAKE","Take"),i("VMH_START"),i("VMH_END"),e.get("VMH_HEAD","1")!="0")
     except Exception: unreal.log_error("VMH FAIL "+traceback.format_exc())
     if e.get("VMH_QUIT")=="1": unreal.SystemLibrary.quit_editor()

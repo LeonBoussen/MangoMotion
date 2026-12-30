@@ -1,7 +1,8 @@
 # Guide for people
 
 From an empty room to a cutscene. You do not need to know Python or C++.
-Prefer watching? See the [three-minute tutorial](tutorial/tutorial.mp4).
+Prefer watching? See the [three-minute tutorial](tutorial/tutorial.mp4). It still shows the
+old name, VidMocap, and an older way to start. The steps in the panel are the same.
 
 - [1. Install](#1-install)
 - [2. Open the panel](#2-open-the-panel)
@@ -14,40 +15,73 @@ Prefer watching? See the [three-minute tutorial](tutorial/tutorial.mp4).
 - [Other ways to work](#other-ways-to-work)
 - [Export to Blender and other programs](#export-to-blender-and-other-programs)
 - [Solve problems](#solve-problems)
+- [Let an AI agent help](#let-an-ai-agent-help)
 - [Privacy and safety](#privacy-and-safety)
-- [Update or remove](#update-or-remove)
+- [Update, move or remove](#update-move-or-remove)
 
 ## 1. Install
 
-You need 64-bit Windows 10 or 11, [Git](https://git-scm.com/download/win), and Unreal Engine **5.8** (free, in the Epic Games
-Launcher under *Unreal Engine > Library*).
+You need 64-bit Windows 10 or 11, Unreal Engine **5.8** (free, in the Epic Games Launcher under *Unreal Engine > Library*), and a
+project. A project without C++ is fine.
 
-Open a command window in the folder where you want the project, for example `D:\`, and run:
+**Put the plugin in your project**
+
+1. Download `MangoMotion-<version>-UE5.8.zip` from [Releases](https://github.com/LeonBoussen/MangoMotion/releases). The number after `UE`
+   must be the same as your Unreal version. No zip there yet? [Build it from source](#build-it-from-source).
+2. Unpack it: right-click > *Extract All*.
+3. Close Unreal. Open the folder of your project, the one with the `.uproject` file. Make a folder `Plugins` in it if there is none, and
+   put the folder `MangoMotion` in there.
+4. Check: the file `YourProject\Plugins\MangoMotion\MangoMotion.uplugin` must exist. A folder too many, such as
+   `Plugins\MangoMotion\MangoMotion\`, is the usual mistake.
+5. Open your project. Is *Mango Motion* not in the **Window** menu? Go to **Edit > Plugins**, search for it, tick it, and restart Unreal.
+
+**Set up the tracker (once per PC)**
+
+The tracker is the part that finds people in video. It is too large for the zip, so the plugin downloads it, about 1 GB. Nothing is
+downloaded before you press the button.
+
+1. Click the **Mango Motion** button in the toolbar, or **Window > Mango Motion**.
+2. Under *Where should it go?* choose a folder on a drive with at least 3 GB free. Use a short path without accents or special characters, such as `D:\MangoMotion`. Do not choose
+   a folder inside your project.
+3. Press **Set up** and leave Unreal open. It needs no administrator rights. If it stops, read the message and press **Try again**:
+   it continues where it stopped.
+
+![The panel before the first use, with the Set up button](images/panel-setup.png)
+
+All your projects use this one folder. In the next project you only copy the plugin.
+
+**MetaHuman.** The plugin puts motion on MetaHuman bodies and faces. If your project misses an Epic plugin or a setting for that, the panel
+says so. Press **Fix: switch on** and then **Restart now**. After that Unreal may prepare its shaders again, which takes a while. You use another
+character? Choose it under **Settings** at the bottom of the panel, or press **Hide**.
+
+**The extra GPU model** is a more precise body model for NVIDIA cards. It downloads 3 GB more, and setup then needs 8 GB of free space. Read the
+[warning about its training data](../THIRD_PARTY.md#models-downloaded-by-setup) before commercial use.
+
+**Your own Python.** Do you not want the plugin to download Python? Install the 64-bit version of Python 3.12 from python.org, and choose its
+`python.exe` under **Advanced** before you press *Set up*.
+
+### Build it from source
+
+For developers, or when there is no zip for you. You need [Git](https://git-scm.com/download/win) and about 10 GB of free space in total. Open a
+command window in the folder where you want it, for example `D:\`, and run:
 
 ```bat
-git clone https://github.com/LeonBoussen/MovVidCap.git
-cd MovVidCap
+git clone https://github.com/LeonBoussen/MangoMotion.git
+cd MangoMotion
 .\setup.bat build
 ```
 
-| Command | What you get | Free space |
-|---|---|---|
-| `setup.bat` | recording with phones, tracking, BVH export | 3 GB |
-| `setup.bat build` | the same, plus the Unreal plugin | 10 GB |
-| `setup.bat gpu` | the same as `setup.bat`, plus a more precise body model for NVIDIA cards. Read the [warning about its training data](../THIRD_PARTY.md#models-downloaded-by-setup) before commercial use | 8 GB |
+This installs the tracker in the folder `.runtime` (or updates the one that your PC already has), downloads Microsoft's C++ compiler (it has its own licence), and compiles the plugin. Then:
 
-You may combine them: `setup.bat build gpu`. Use a short folder path without accents or special characters. If setup stops,
-read the yellow line and run the same command again: it continues where it stopped.
+- `start_editor.bat` opens the test project `MocapStudio` with the plugin in it. The first start takes several minutes, because Unreal
+  prepares its shaders.
+- `tools\package_plugin.bat` makes the zip for your own projects.
 
-`build` downloads Microsoft's C++ compiler, which has its own licence. Already have Visual Studio with C++ for games? Run
-`setup.bat` and then `tools\build.bat` instead.
+Already have Visual Studio with C++ for games? Run `setup.bat` and then `tools\build.bat`.
 
 ## 2. Open the panel
 
-Double-click **`start_editor.bat`**. The first start takes several minutes because Unreal prepares its shaders.
-Then click **Window** in the menu bar and choose **VidMocap**.
-
-You work through the panel from top to bottom. Start with:
+Click the **Mango Motion** button in the toolbar, or **Window > Mango Motion**. You work through the panel from top to bottom. Start with:
 
 - **Scene name:** used for the recording and everything made from it.
 - **Performer height (cm):** gives the animation the right size. Without it the size is a guess, about 6 to 8 % off.
@@ -72,8 +106,8 @@ You work through the panel from top to bottom. Start with:
 1. Put the PC and the phones on the same Wi-Fi. Not a guest network: those keep devices apart.
 2. If it is your own trusted network, set it to *Private* in Windows: *Settings > Network & internet > Wi-Fi > properties of
    the network*. **Never do this on public Wi-Fi.**
-3. Run `tools\allow_phones.bat`. It adds one firewall rule so that phones on your own network can reach the recorder. It
-   explains the rule and asks for administrator permission. `tools\remove_phone_access.bat` removes it again.
+3. Double-click `allow_phones.bat` in `YourProject\Plugins\MangoMotion\Content\Python\Tracker`. It adds one firewall rule so that phones on your own network can reach the recorder. It
+   explains the rule and asks for administrator permission. `remove_phone_access.bat` next to it removes it again.
 
 **For every recording**
 
@@ -141,10 +175,10 @@ Tips for a good close-up: fill the picture with the face, keep the light even, a
 - **Videos you already have:** choose *Video files*, add one file per camera, and press **Process**. They may start at different
   moments, but must show the same performance.
 - **One video:** choose *One video or webcam*, press **Browse** and **Track video**. Quick, but depth is a guess.
-- **Live:** switch on *Live Preview* on a VidMocapPerformer in the Details panel, choose *One video or webcam* and press **Start
+- **Live:** switch on *Live Preview* on a MangoMotionPerformer in the Details panel, choose *One video or webcam* and press **Start
   webcam**.
-- **Without Unreal:** `start_studio.bat` opens the same recorder in your browser. To process and export, see
-  [the commands](AI.md#commands).
+- **Without Unreal:** get the [source](#build-it-from-source), but run `setup.bat` without `build`. `start_studio.bat` then opens the same
+  recorder in your browser. To process and export, see [the commands](AI.md#commands).
 
 ## Export to Blender and other programs
 
@@ -162,29 +196,49 @@ FBX and BVH were checked in Blender. Maya, Unity and MotionBuilder have not been
 
 ## Solve problems
 
-Start with the check. It changes nothing and says what to do:
-
-```bat
-cd tracker
-.venv\Scripts\python -m vidmocap doctor
-```
+**Installing and starting**
 
 | Problem | Solution |
 |---|---|
-| "The compiled plugin is missing" | Run `setup.bat build`. |
-| Windows blocks the plugin (Smart App Control) | The plugin is compiled on your PC and not signed. Windows has no exception list for this feature; read [Microsoft's answers](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) before you decide to turn it off. |
-| Unreal is not found | Install 5.8, or set the environment variable `VIDMOCAP_UE` to its folder. |
-| "The tracker is not installed", or you moved the folder | Run `setup.bat` again. |
-| A phone cannot open the page | Same Wi-Fi, not a guest network? Network set to *Private*? Did you run `tools\allow_phones.bat`? The doctor checks the last two. |
-| Phones still cannot connect | If somebody pressed *Cancel* when Windows asked about Python, that made a rule that blocks phones. The doctor finds it and says how to delete it. A VPN can also be the cause: fill in *Phone Network Address* in *Project Settings > Plugins > VidMocap*. |
+| *Mango Motion* is not in the Window menu | Tick it in **Edit > Plugins** and restart Unreal. Not in that list? Check the folder, see step 4 of [Install](#1-install). |
+| Unreal says that the plugin is made for another engine version, or wants to rebuild it | The zip does not fit your Unreal version. Use the zip for your version, or [build from source](#build-it-from-source). Only 5.8 is supported now. |
+| Windows blocks the plugin (Smart App Control) | The plugin is not signed. Windows has no exception list for this feature; read [Microsoft's answers](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) before you decide to turn it off. |
+| Packaging your *game* asks for Visual Studio | Unreal does that for every project with a code plugin. Install Visual Studio with *Game development with C++*, or turn Mango Motion off in *Edit > Plugins* before you package. Animations are normal Unreal assets and stay, but a *Mango Motion Performer* in a level needs the plugin. |
+| The panel asks for *Set up* again | The tracker folder was moved or deleted, or a new plugin version needs newer packages. Press **Set up**, with the folder where it is now. |
+| Set up stops | Read the message in the panel. Usually the internet connection dropped, or a company firewall or VPN blocks downloads. Press the button again. |
+| "The MetaHuman character is switched off" or "MetaHumans can look wrong" | Press **Fix: switch on** under the message, then **Restart now**. |
+| "There are other files in this folder" | Choose an empty or a new folder for the tracker. |
+| "Unreal Engine 5.8 was not found" in a `.bat` file | Install 5.8, or set the environment variable `MANGOMOTION_UE` to its folder. |
+
+**Recording and results**
+
+| Problem | Solution |
+|---|---|
+| A phone cannot open the page | Same Wi-Fi, not a guest network? Network set to *Private*? Did you allow phones, see [Connect phones](#4-connect-phones)? The doctor below checks the last two. |
+| Phones still cannot connect | If somebody pressed *Cancel* when Windows asked about Python, that made a rule that blocks phones. The doctor finds it and says how to delete it. A VPN can also be the cause: fill in *Phone Network Address* in *Project Settings > Plugins > Mango Motion*. |
 | A camera was left out | Read its line under the quality score. Often it moved, or did not see the whole body. |
 | "The PC ran out of memory" | Close other programs and press *Process* again. |
 | Feet slide or arms swap | Whole body in view, firm cameras, more light, one more camera. |
 | Fingers are missing | The hands are too small in the picture: come closer or add a camera. |
 | The head looks wrong | Let at least two cameras see the face. |
 
-Still stuck? [Open an issue](https://github.com/LeonBoussen/MovVidCap/issues) with the output of the doctor. Remove names and network
+**The doctor** checks your PC, changes nothing, and says what to do. Open a command window in `YourProject\Plugins\MangoMotion\Content\Python\Tracker` and run this, with
+your own tracker folder instead of `D:\MangoMotion`:
+
+```bat
+D:\MangoMotion\venv\Scripts\python.exe -B -m mangomotion doctor
+```
+
+Forgot which folder you chose? The panel shows it under **Settings**, and it is in the file `%LOCALAPPDATA%\MangoMotion\install.json`.
+
+Still stuck? [Open an issue](https://github.com/LeonBoussen/MangoMotion/issues) with the output of the doctor. Remove names and network
 addresses from it first.
+
+## Let an AI agent help
+
+Optional. An AI agent such as Claude Code can work the panel's functions through MCP, a standard connection between agents and programs.
+Enable two Epic plugins in **Edit > Plugins** of your project: **Unreal MCP** (`ModelContextProtocol`) and **Toolset Registry** (`ToolsetRegistry`), and restart Unreal. Without them everything
+else in Mango Motion works as usual. How the agent connects: [AI.md](AI.md#drive-unreal-through-mcp).
 
 ## Privacy and safety
 
@@ -194,9 +248,27 @@ addresses from it first.
 - Setup downloads its parts from GitHub, PyPI, Google, Hugging Face (only for `gpu`) and Microsoft (only for `build`).
 - Ask people for permission before you film them.
 
-## Update or remove
+## Update, move or remove
 
-**Update:** close Unreal, then run `git pull` and `setup.bat build`.
+**Update:** close Unreal, delete `Plugins\MangoMotion` in your project and put the new version there. Your animations and recordings are not in
+that folder. If the panel then asks for **Set up**, press it and choose the same tracker folder: only what changed is downloaded. From source: `git pull`,
+then `setup.bat build`.
 
-**Remove:** run `tools\remove_phone_access.bat`, delete the project folder, and delete `%LOCALAPPDATA%\VidMocap`. Copy your own
-recordings out of `MocapStudio\Takes` first.
+**Move the tracker folder:** do not drag it to another place, because Python remembers where it was. Open **Settings** at the bottom of the panel, press **Set up again** and choose the new place.
+When that works, delete the old folder. The same button repairs the tracker or adds the GPU model.
+
+**Remove from one project:** close Unreal and delete `Plugins\MangoMotion`. Animations and cutscenes that you made stay and keep working. A *MangoMotionPerformer* that you put in a level does
+not, so delete it first.
+
+**Remove from the PC:** also delete the tracker folder and `%LOCALAPPDATA%\MangoMotion`, and take back the permission for phones, see [Connect phones](#4-connect-phones).
+Your recordings are in the folder `Takes` of each project.
+
+### Coming from 0.1.0
+
+That version was called MovVidCap, and the plugin VidMocap.
+
+- Your takes (`.vmtake.json`), animations and cutscenes keep working.
+- Close Unreal, run `git pull`, then `setup.bat build`. The tracker is now installed in a new place. After that you may delete the old folders `tracker`, `.tools` and
+  `MocapStudio\Plugins`. **Keep `MocapStudio\Takes` and `MocapStudio\Content`: those are yours.**
+- Allow phones once more, because the firewall rule belongs to the old Python.
+- Settings of your own in `MocapStudio\Config\UserGame.ini`: change the heading to `[/Script/MangoMotion.MangoMotionSettings]`.

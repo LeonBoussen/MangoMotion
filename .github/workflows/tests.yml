@@ -1,0 +1,33 @@
+name: Tracker tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the tracker, as a user does
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File Plugins\MangoMotion\Content\Python\Tracker\setup.ps1 -Dir "$env:RUNNER_TEMP\mm"
+          if ($LASTEXITCODE -notin 0, 2) { exit 1 }     # 2: installed, but this PC has no Unreal or phones cannot reach it
+          "MM_PYTHON=$env:RUNNER_TEMP\mm\venv\Scripts\python.exe" | Out-File -Append -Encoding ascii $env:GITHUB_ENV
+      # tests that need footage skip themselves; the browser and solver tests take too long here
+      - name: Tests
+        shell: powershell
+        run: |
+          & $env:MM_PYTHON -m pytest tests/tracker -q --ignore=tests/tracker/test_studio_browser.py --ignore=tests/tracker/test_multiview.py
+          exit $LASTEXITCODE
+      - name: Store rules of the plugin folder
+        shell: powershell
+        run: |
+          tools\package_plugin.bat -SourceOnly
+          exit $LASTEXITCODE
