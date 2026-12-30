@@ -1,0 +1,25 @@
+{
+	"FileVersion": 3,
+	"Version": 2,
+	"VersionName": "0.2.0",
+	"FriendlyName": "Mango Motion",
+	"Description": "Turns videos, phones and webcams into body and face animation for MetaHumans and other characters with Epic's skeleton. Everything runs on your own PC.",
+	"Category": "Animation",
+	"CreatedBy": "Leon Boussen",
+	"CreatedByURL": "https://github.com/LeonBoussen/MangoMotion",
+	"DocsURL": "https://github.com/LeonBoussen/MangoMotion",
+	"MarketplaceURL": "",
+	"SupportURL": "https://github.com/LeonBoussen/MangoMotion/issues",
+	"CanContainContent": true,
+	"IsBetaVersion": true,
+	"Installed": false,
+	"Modules": [
+		{ "Name": "MangoMotion", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] },
+		{ "Name": "MangoMotionEditor", "Type": "Editor", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
+	],
+	"Plugins": [
+		{ "Name": "LiveLink", "Enabled": true },
+		{ "Name": "LevelSequenceEditor", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": [ "Editor" ] }
+	]
+}

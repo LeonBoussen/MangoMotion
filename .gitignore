@@ -1,8 +1,7 @@
 # Installed by setup.bat
 .tools/
-toolchain/
-tracker/.venv/
-tracker/models/
+/toolchain/
+/tracker/
 
 # Unreal: made on your PC
 Binaries/
@@ -48,3 +47,7 @@ __pycache__/
 
 # How the tutorial video was made; the video itself is in docs/tutorial
 /tutorial/
+
+# The tracker installation of developers, and packages made by tools\package_plugin.bat
+/.runtime/
+/dist/

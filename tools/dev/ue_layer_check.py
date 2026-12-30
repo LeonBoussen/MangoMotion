@@ -1,3 +1,4 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Adds a face layer to an already open body cutscene (what the panel does) and measures the gap between body and head."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/")
@@ -5,7 +6,7 @@ import ctypes, os, unreal
 U = ctypes.windll.user32
 def focused():
     p = ctypes.c_ulong(); U.GetWindowThreadProcessId(U.GetForegroundWindow(), ctypes.byref(p)); return p.value == os.getpid()
-unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/Mocap/L_Studio"); lib = unreal.VidMocapEditorLibrary; F = "/Game/Mocap/TmpLayer"
+unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/Mocap/L_Studio"); lib = unreal.MangoMotionEditorLibrary; F = "/Game/Mocap/TmpLayer"
 mh = [a for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors() if a.get_actor_label() == "Performer_MetaHuman"][0]
 G = "/Game/MetaHumans/VidMH_Geo/VidMH_"; L = unreal.LevelSequenceEditorBlueprintLibrary; T = ROOT + "/media/takes/"; st = {"n": -60, "bad": 0}
 b = lib.import_take(T + "two_step_body.vmtake.json", unreal.load_asset(G + "Body"), F, "B"); f = lib.import_take(T + "sa_Blinking_face.vmtake.json", unreal.load_asset(G + "Head"), F, "F")

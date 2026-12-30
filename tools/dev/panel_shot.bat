@@ -1,6 +1,6 @@
 @echo off
 setlocal
-rem Opens the editor with the VidMocap tab for a UI check
+rem Opens the editor with the Mango Motion tab for a UI check
 set VM_BODY=%~1
 set VM_FACE=%~2
 for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"

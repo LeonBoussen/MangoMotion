@@ -1,3 +1,0 @@
-# Optional, NVIDIA only: about 2 GB of CUDA libraries for --backend rtmw3d. Install with: setup.bat gpu
--r requirements.txt
-onnxruntime-gpu[cuda,cudnn]==1.32.0

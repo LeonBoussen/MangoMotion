@@ -1,13 +1,14 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Drives the multi-camera subsystem inside an editor against tools/dev/fake_studio.py: set up, record, process, import, export, and every fault.
 Run through tools\\studio_check.bat. Results are the STUDIO lines in MocapStudio\\Saved\\Logs\\studio.log."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/")
 import json, os, time, unreal
 FAKE = ROOT + "/_scratch/unreal/faketracker"; OUT = ROOT + "/_scratch/unreal/export"
-unreal.get_default_object(unreal.VidMocapSettings).set_editor_property("tracker_directory", FAKE)
-unreal.get_default_object(unreal.VidMocapSettings).set_editor_property("takes_directory", ROOT + "/_scratch/unreal/takes")
-S = unreal.get_editor_subsystem(unreal.VidMocapStudioSubsystem); T = unreal.get_editor_subsystem(unreal.VidMocapTrackerSubsystem); P = unreal.VidMocapStudioPhase
-LIB = unreal.VidMocapEditorLibrary; bad = []
+unreal.get_default_object(unreal.MangoMotionSettings).set_editor_property("tracker_home", FAKE)
+unreal.get_default_object(unreal.MangoMotionSettings).set_editor_property("takes_directory", ROOT + "/_scratch/unreal/takes")
+S = unreal.get_editor_subsystem(unreal.MangoMotionStudioSubsystem); T = unreal.get_editor_subsystem(unreal.MangoMotionTrackerSubsystem); P = unreal.MangoMotionStudioPhase
+LIB = unreal.MangoMotionEditorLibrary; bad = []
 
 
 def check(ok, what):
@@ -65,8 +66,8 @@ def script():
     S.start_recording("R", 0, 0); yield from until(lambda: "storage" in S.get_error(), 5, "refusal is shown: "); check(S.get_phase() == P.READY, S.get_status())
     fault("crash"); yield from until(lambda: S.get_phase() == P.OFF, 25, "crash noticed"); check("unexpectedly" in S.get_status(), S.get_status())
     fault("hang"); S.start_studio(); yield from until(lambda: "does not answer" in S.get_status(), 45, "hang noticed"); S.stop_studio(); yield from until(lambda: S.get_phase() == P.OFF, 12, "hung server removed")
-    fault(""); unreal.get_default_object(unreal.VidMocapSettings).set_editor_property("tracker_directory", "D:/nowhere"); check(not S.start_studio() and "not installed" in S.get_status(), S.get_status())
-    unreal.get_default_object(unreal.VidMocapSettings).set_editor_property("tracker_directory", FAKE); S.start_studio(); yield from until(lambda: S.get_phase() == P.READY, 15, "running at editor exit")
+    fault(""); unreal.get_default_object(unreal.MangoMotionSettings).set_editor_property("tracker_home", "D:/nowhere"); check(not S.start_studio() and "not installed" in S.get_status(), S.get_status())
+    unreal.get_default_object(unreal.MangoMotionSettings).set_editor_property("tracker_home", FAKE); S.start_studio(); yield from until(lambda: S.get_phase() == P.READY, 15, "running at editor exit")
 
 
 run = script(); t0 = time.time(); n = [0]; busy = []

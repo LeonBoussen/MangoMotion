@@ -1,3 +1,4 @@
+# Copyright 2026 Leon Boussen. All Rights Reserved.
 """Films a character with 4 fixed virtual cameras and writes the exact joint positions and camera data. Frames go to _scratch/gt."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace(os.sep, "/")
@@ -5,7 +6,7 @@ import json, math, os, unreal
 F = "/Game/Mocap/GT"; OUT = ROOT + "/_scratch/gt"; TK = ROOT + "/media/takes/"; W, H = 1280, 720
 JOBS = [("steps", "step_demo_body", 100), ("dance", "two_step_body", 184), ("signing", "asl_lightning_body", 240), ("walk", "sands_body", 240)]
 CAMS = [(15, 330, 150, 66), (100, 350, 110, 72), (195, 380, 190, 64), (-65, 340, 135, 70)]      # angle, distance, height, horizontal fov
-lib = unreal.VidMocapEditorLibrary; eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem); L = unreal.LevelSequenceEditorBlueprintLibrary
+lib = unreal.MangoMotionEditorLibrary; eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem); L = unreal.LevelSequenceEditorBlueprintLibrary
 unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/Mocap/L_Studio")
 A = {a.get_actor_label(): a for a in eas.get_all_level_actors()}; mh = A["Performer_MetaHuman"]; eas.destroy_actor(A["Performer_Manny"])
 SK = unreal.load_asset("/Game/MetaHumans/VidMH_Geo/VidMH_Body"); seqs = [lib.build_cutscene(F, "LS_" + n, mh, lib.import_take(TK + t + ".vmtake.json", SK, F, "AS_" + n)) for n, t, _ in JOBS]

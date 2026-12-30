@@ -4,7 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 import json, os, sys, time
 sys.argv = ["x", "25"]; exec(open(ROOT + "/tools/dev/mcp_check.py").read().split('txt = json.dumps')[0], globals())
 def vm(n, **a):
-    r = call("call_tool", toolset_name="vidmocap_ue.toolset.VidMocapToolset", tool_name=n, arguments=a)["result"]; t = r["content"][0]["text"]
+    r = call("call_tool", toolset_name="mangomotion_ue.toolset.MangoMotionToolset", tool_name=n, arguments=a)["result"]; t = r["content"][0]["text"]
     if r.get("isError"): raise SystemExit(f"{n} FAILED {t[:400]}")
     try: return json.loads(t).get("returnValue")
     except ValueError: raise SystemExit(f"{n} FAILED {t[:400]}")
